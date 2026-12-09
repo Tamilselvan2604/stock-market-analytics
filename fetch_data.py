@@ -6,7 +6,8 @@ This script only needs the standard library. Run it again to refresh the data:
     python fetch_data.py            # 2 years, daily candles
     python fetch_data.py --range 5y
 
-The saved file is committed, so the dashboard works with no network access.
+The saved file stays on your machine, so the dashboard then opens with no
+network access.
 """
 
 import argparse
