@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv/
+data/market.json
+data/forecasts.json
