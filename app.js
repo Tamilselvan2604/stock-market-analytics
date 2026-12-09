@@ -106,7 +106,7 @@ function renderSymbols() {
       const change = fc ? fc.changePct : 0;
       return `
         <button class="sym" data-symbol="${s.symbol}" aria-pressed="${s.symbol === state.symbol}">
-          <span>${s.symbol.replace(".NS", "")}</span>
+          <span>${s.symbol === "^NSEI" ? "NIFTY 50" : s.symbol.replace(".NS", "")}</span>
           <span class="sym-delta ${toneClass(change)}">${pct(change)}</span>
           <span class="sym-tag">${s.exchange}</span>
         </button>`;
@@ -359,6 +359,7 @@ function drawVolume() {
 
   const options = baseOptions(null);
   options.plugins.tooltip.callbacks.label = (ctx) => `Volume: ${compact(ctx.parsed.y)}`;
+  options.scales.y.ticks.callback = (v) => compact(v);
 
   charts.volume = new Chart(el("volume-chart"), {
     type: "bar",
