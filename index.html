@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StockPulse — Stock Market Analytics System</title>
+<meta name="description" content="Stock market dashboard: technical indicators and a ridge-regression next-day forecast on two years of real daily data.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark">SP</span>
+      <span>
+        <strong>StockPulse</strong>
+        <small>Market analytics dashboard</small>
+      </span>
+    </a>
+    <div class="topbar-right">
+      <span class="badge" title="Model used for the forecast"><span class="dot"></span> Ridge model · 9 features</span>
+      <span class="badge ghost" id="source-badge">Yahoo Finance daily bars</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section class="symbols-block">
+      <p class="eyebrow">Choose a symbol</p>
+      <div class="symbols" id="symbols"></div>
+    </section>
+
+    <section class="ticker" id="ticker">
+      <div class="ticker-main">
+        <p class="eyebrow" id="sym-meta">Loading…</p>
+        <h1 id="sym-name">Loading dashboard…</h1>
+        <div class="price-row">
+          <span class="price" id="sym-price">—</span>
+          <span class="pill" id="sym-change">—</span>
+        </div>
+        <p class="muted" id="sym-asof"></p>
+      </div>
+      <div class="call" id="call">
+        <p class="call-label">Model call · next session</p>
+        <p class="call-value" id="call-pct">—</p>
+        <p class="call-sub" id="call-sub">—</p>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="panels">
+      <div class="panel main-panel">
+        <div class="panel-head">
+          <h2>Price trend</h2>
+          <div class="ranges" id="ranges"></div>
+        </div>
+        <div class="chart-box tall"><canvas id="price-chart"></canvas></div>
+        <div class="legend">
+          <span class="key key-close">Close</span>
+          <span class="key key-sma20">SMA 20</span>
+          <span class="key key-sma50">SMA 50</span>
+          <span class="key key-forecast">Model forecast (5 sessions)</span>
+        </div>
+      </div>
+
+      <aside class="panel side-panel">
+        <h2>Model output</h2>
+        <table class="forecast" id="forecast-table">
+          <thead><tr><th>Session</th><th>Price</th><th>Change</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <div class="metrics" id="metrics"></div>
+      </aside>
+    </section>
+
+    <section class="panels two">
+      <div class="panel">
+        <div class="panel-head"><h2>Volume</h2><span class="muted" id="volume-note"></span></div>
+        <div class="chart-box"><canvas id="volume-chart"></canvas></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h2>RSI (14)</h2><span class="muted">Above 70 = overbought, below 30 = oversold</span></div>
+        <div class="chart-box"><canvas id="rsi-chart"></canvas></div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <strong>Data.</strong> Two years of daily open, high, low, close and volume come from the
+          Yahoo Finance chart API and are saved as JSON, so the dashboard opens with no network call.
+        </li>
+        <li>
+          <strong>Features.</strong> Nine numbers per day: 1, 5 and 20 day return, distance from the 5, 20
+          and 50 day moving averages, RSI-14, 20 day volatility, and volume against its 20 day average.
+        </li>
+        <li>
+          <strong>Model.</strong> Ridge regression learns the next-day return from those features. It trains
+          on the first 80% of each series and is scored on the last 20% — a time-ordered holdout.
+        </li>
+        <li>
+          <strong>Output.</strong> The page draws price, volume and RSI, and adds the model's next-day call
+          and a 5-session forecast. The forecast is not advice.
+        </li>
+      </ol>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>Built by Tamilselvan M · B.Tech Artificial Intelligence and Data Science</p>
+    <p class="muted">Data: Yahoo Finance. This page is a study project, not investment advice.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
