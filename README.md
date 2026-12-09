@@ -49,3 +49,26 @@ volume against its 20 day average.
 - Forecast: five sessions. Each predicted return goes back into the series and
   the features are rebuilt, so the error grows with each step.
 - No look-ahead: a row uses data up to its own close only.
+
+## What the page does
+
+- Symbol switcher with the day change on each button.
+- Big last price, the day change and the model's next-session call.
+- Six stat cards: RSI, trend, SMA 20, SMA 50, 52-week high and low, volatility.
+- Price chart with SMA 20, SMA 50 and a dashed five-session forecast.
+- Range buttons: 1M, 3M, 6M, 1Y, 2Y.
+- Volume bars, coloured by an up or down day.
+- RSI chart with the 70 and 30 lines.
+- Forecast table next to the model metrics.
+- Dark theme, responsive down to phone width.
+
+## Files
+
+- index.html: page
+- style.css: styles
+- app.js: charts with Chart.js, indicators, rendering
+- app.py: Flask app, serves the page and a small JSON API
+- fetch_data.py: downloads daily bars from Yahoo Finance
+- train_model.py: builds features, fits the ridge model, writes the forecast
+- data/market.json: daily bars, timestamp, open, high, low, close, volume
+- data/forecasts.json: indicators, forecast, backtest and metrics
