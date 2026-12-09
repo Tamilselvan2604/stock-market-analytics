@@ -88,3 +88,31 @@ to run them. Without forecasts.json the page still draws price, volume and RSI.
 
 Serve the folder over HTTP. A page opened straight from disk cannot read the
 JSON files.
+
+## API
+
+| Route | Returns |
+| --- | --- |
+| /api/health | status, symbol count, model name, holdout metrics |
+| /api/symbols | symbol, name, exchange, group, currency, bar count |
+| /api/forecast/TCS.NS | indicators, backtest curve, forecast, metrics |
+
+Only web files are served. The Python source returns 404.
+
+## Tech
+
+Python, Flask, NumPy, HTML, CSS, vanilla JavaScript and Chart.js.
+
+## Limits and next steps
+
+- Eight symbols, two years of daily bars. Edit the SYMBOLS list in fetch_data.py
+  for another set.
+- The model predicts one day ahead. It has no news or results data, so it cannot
+  know about events.
+- Next: walk-forward retraining, gradient boosting, and a portfolio view that
+  ranks every symbol by the model score.
+
+## Disclaimer
+
+Study project, not investment advice. Past prices do not promise future prices.
+Market data: Yahoo Finance.
