@@ -72,3 +72,19 @@ volume against its 20 day average.
 - train_model.py: builds features, fits the ridge model, writes the forecast
 - data/market.json: daily bars, timestamp, open, high, low, close, volume
 - data/forecasts.json: indicators, forecast, backtest and metrics
+
+## Run it
+
+```bash
+pip install -r requirements.txt
+python fetch_data.py
+python train_model.py
+python app.py
+```
+
+fetch_data.py needs internet once. The two JSON files are run output, so they
+are not in git: run the scripts one time. Without market.json the page asks you
+to run them. Without forecasts.json the page still draws price, volume and RSI.
+
+Serve the folder over HTTP. A page opened straight from disk cannot read the
+JSON files.
